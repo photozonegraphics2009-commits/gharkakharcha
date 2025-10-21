@@ -1,0 +1,25 @@
+{
+  "name": "Family Finance Tracker - घर का खर्च",
+  "short_name": "Family Finance",
+  "description": "Track expenses, bills and savings for Indian families",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#764ba2",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9IiM2NjdlZWEiLz4KPHBhdGggZD0iTTk2IDQ4QzExMi44IDQ4IDEyNi42IDM0LjIgMTI2LjYgMTcuNFMxMTIuOCAtMTMuMjA5MjVlLTA2IDk2IC0xMy4yMDkyNWUtMDZDNzkuMiAtMTMuMjA5MjVlLTA2IDY1LjQgMTQuOCA2NS40IDMxLjZTNzkuMiA0OCA5NiA0OFoiIGZpbGw9IiNGRkYiLz4KPHBhdGggZD0iTTk2IDE0NCBDMTEyLjggMTQ0IDEyNi42IDEzMC4yIDEyNi42IDExMy40IFMxMTIuOCA4Mi44IDk2IDgyLjggQzc5LjIgODIuOCA2NS40IDk2LjYgNjUuNCAxMTMuNCBDNjUuNCAxMzAuMiA3OS4yIDE0NCA5NiAxNDQiIGZpbGw9IiNGRkYiLz4KPHBhdGggZD0iTTE0NCA5NkMxNDQgMTEyLjggMTMwLjIgMTI2LjYgMTEzLjQgMTI2LjZTODIuOCAxMTIuOCA4Mi44IDk2Uzk2LjYgNjUuNCAxMTMuNCA2NS40UzE0NCA3OS4yIDE0NCA5NloiIGZpbGw9IiNGRkYiLz4KPC9zdmc+",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iNDgiIGZpbGw9IiM2NjdlZWEiLz4KPHBhdGggZD0iTTI1NiAxMjhDMzAwLjggMTI4IDMzOC42IDkyLjIgMzM4LjYgNDcuNFMzMDAuOCAtMzMuNDE4NWUtMDYgMjU2IC0zMy40MTg1ZS0wNkMyMTEuMiAtMzMuNDE4NWUtMDYgMTczLjQgMzkuMiAxNzMuNCA4NFMxMTEuMiAxMjggMjU2IDEyOFoiIGZpbGw9IiNGRkYiLz4KPHBhdGggZD0iTTI1NiAzODQgQzMwMC44IDM4NCAzMzguNiAzNDguMiAzMzguNiAzMDMuNCBDMzM4LjYgMjU4LjYgMzAwLjggMjIyLjggMjU2IDIyMi44IEMyMTEuMiAyMjIuOCAxNzMuNCAyNTguNiAxNzMuNCAzMDMuNCBDMTczLjQgMzQ4LjIgMjExLjIgMzg0IDI1NiAzODQiIGZpbGw9IiNGRkYiLz4KPHBhdGggZD0iTTM4NCAyNTYgQzM4NCAzMDAuOCAzNDguMiAzMzguNiAzMDMuNCAzMzguNiBDMjU4LjYgMzM4LjYgMjIyLjggMzAwLjggMjIyLjggMjU2IEMyMjIuOCAyMTEuMiAyNTguNiAxNzMuNCAzMDMuNCAxNzMuNCBDMzQ4LjIgMTczLjQgMzg0IDIxMS4yIDM4NCAyNTZaIiBmaWxsPSIjRkZGIi8+Cjwvc3ZnPg==",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": ["finance", "productivity", "utilities"],
+  "lang": "hi-IN",
+  "scope": "/"
+}

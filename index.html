@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6SV75PKR4T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6SV75PKR4T');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Finance Tracker - घर का खर्च</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-rupee-sign"></i> घर का खर्च</h1>
+            <p>Track your family expenses easily</p>
+        </div>
+
+        <!-- Stats Dashboard -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-label">Total Spent</div>
+                <div class="stat-value" id="total-spent">₹0</div>
+                <div class="stat-label">This Month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Remaining</div>
+                <div class="stat-value" id="remaining-budget">₹0</div>
+                <div class="stat-label">From Budget</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Expenses</div>
+                <div class="stat-value" id="expense-count">0</div>
+                <div class="stat-label">This Month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Due Bills</div>
+                <div class="stat-value" id="due-bills-count">0</div>
+                <div class="stat-label">Pending</div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-chart-pie"></i> Spending Analytics</h2>
+            <div class="charts-container">
+                <div class="chart-tabs">
+                    <button class="chart-tab active" data-chart="category">By Category</button>
+                    <button class="chart-tab" data-chart="monthly">Monthly Trend</button>
+                    <button class="chart-tab" data-chart="budget">Budget vs Actual</button>
+                </div>
+                
+                <div class="chart-content">
+                    <div class="chart-wrapper active" id="category-chart">
+                        <canvas id="categoryPieChart"></canvas>
+                    </div>
+                    <div class="chart-wrapper" id="monthly-chart">
+                        <canvas id="monthlyTrendChart"></canvas>
+                    </div>
+                    <div class="chart-wrapper" id="budget-chart">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-summary">
+                    <div class="summary-item">
+                        <span class="summary-label">Top Category</span>
+                        <span class="summary-value" id="top-category">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Monthly Avg</span>
+                        <span class="summary-value" id="monthly-avg">₹0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Budget Used</span>
+                        <span class="summary-value" id="budget-used">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expense Tracker -->
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-plus-circle"></i> Add New Expense</h2>
+            <form id="expense-form">
+                <div class="form-group">
+                    <label for="expense-title">Expense Title</label>
+                    <input type="text" id="expense-title" placeholder="e.g., Groceries, Petrol, Electricity Bill" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="expense-amount">Amount (₹)</label>
+                    <input type="number" id="expense-amount" placeholder="Enter amount" min="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="expense-category">Category</label>
+                    <select id="expense-category" required>
+                        <option value="">Select a category</option>
+                        <option value="food">Food & Groceries</option>
+                        <option value="transport">Transport & Fuel</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="bills">Bills & Utilities</option>
+                        <option value="health">Health & Medical</option>
+                        <option value="education">Education</option>
+                        <option value="savings">Savings</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="expense-date">Date</label>
+                    <input type="date" id="expense-date" required>
+                </div>
+                
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save"></i> Add Expense
+                </button>
+            </form>
+        </div>
+
+        <!-- Recent Expenses -->
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-history"></i> Recent Expenses</h2>
+            <div id="expense-list-container">
+                <ul class="expense-list" id="expense-list">
+                    <!-- Expenses will be added here dynamically -->
+                </ul>
+                <div class="empty-state" id="expense-empty-state">
+                    <i class="fas fa-receipt"></i>
+                    <h3>No expenses yet</h3>
+                    <p>Add your first expense to get started</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bill Management -->
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-file-invoice"></i> Bill Management</h2>
+            
+            <form id="bill-form">
+                <div class="form-group">
+                    <label for="bill-name">Bill Name</label>
+                    <input type="text" id="bill-name" placeholder="e.g., Electricity, Mobile, Gas" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bill-amount">Amount (₹)</label>
+                    <input type="number" id="bill-amount" placeholder="Expected amount" min="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bill-due-date">Due Date</label>
+                    <input type="date" id="bill-due-date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bill-category">Category</label>
+                    <select id="bill-category" required>
+                        <option value="">Select bill type</option>
+                        <option value="electricity">⚡ Electricity</option>
+                        <option value="water">💧 Water</option>
+                        <option value="gas">🔥 Gas</option>
+                        <option value="mobile">📱 Mobile</option>
+                        <option value="dth">📺 DTH/Cable</option>
+                        <option value="internet">🌐 Internet</option>
+                        <option value="insurance">🛡️ Insurance</option>
+                        <option value="other">📄 Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bill-notes">Notes (Optional)</label>
+                    <input type="text" id="bill-notes" placeholder="Account number, reminder notes">
+                </div>
+                
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-plus-circle"></i> Add Bill
+                </button>
+            </form>
+
+            <!-- Upcoming Bills -->
+            <div style="margin-top: 30px;">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">
+                    <i class="fas fa-clock"></i> Upcoming Bills
+                </h3>
+                <div id="bills-list">
+                    <!-- Bills will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Saving Goals -->
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-bullseye"></i> Saving Goals</h2>
+            
+            <form id="goal-form">
+                <div class="form-group">
+                    <label for="goal-name">Goal Name</label>
+                    <input type="text" id="goal-name" placeholder="e.g., Child Education, New Car, Vacation" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="goal-target">Target Amount (₹)</label>
+                    <input type="number" id="goal-target" placeholder="Total amount needed" min="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="goal-deadline">Target Date</label>
+                    <input type="date" id="goal-deadline" required>
+                </div>
+                
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-flag"></i> Create Goal
+                </button>
+            </form>
+
+            <div style="margin-top: 30px;">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">
+                    <i class="fas fa-trophy"></i> Your Goals
+                </h3>
+                <div id="goals-list">
+                    <!-- Goals will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Budget -->
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-calculator"></i> Monthly Budget</h2>
+            <div class="form-group">
+                <label for="monthly-budget">Set Your Monthly Budget (₹)</label>
+                <input type="number" id="monthly-budget" placeholder="Enter your monthly budget">
+            </div>
+            <button class="btn" id="set-budget-btn">
+                <i class="fas fa-target"></i> Set Budget
+            </button>
+        </div>
+    </div>
+
+    <!-- UPI Payment Modal -->
+    <div class="upi-payment-modal" id="upi-modal">
+        <div class="upi-modal-content">
+            <h3 style="margin-bottom: 10px;">Pay via UPI</h3>
+            <div class="upi-bill-name" id="upi-bill-name"></div>
+            <div class="upi-amount" id="upi-amount">₹0</div>
+            
+            <div class="upi-apps" id="upi-apps-container">
+                <!-- UPI apps will be dynamically added -->
+            </div>
+            
+            <div style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                <label for="upi-id" style="display: block; margin-bottom: 8px; font-weight: 600;">UPI ID (Optional)</label>
+                <input type="text" id="upi-id" placeholder="merchant@upi" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 5px;">
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn" onclick="upiIntegration.closeModal()" style="flex: 1;">Cancel</button>
+                <button class="btn btn-success" onclick="upiIntegration.copyUPILink()" style="flex: 1;">
+                    <i class="fas fa-copy"></i> Copy Link
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/storage.js"></script>
+    <script src="js/expense-tracker.js"></script>
+    <script src="js/bill-manager.js"></script>
+    <script src="js/goals-tracker.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/upi-integration.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

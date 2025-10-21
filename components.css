@@ -1,0 +1,439 @@
+/* Expense List Styles */
+.expense-list {
+    list-style: none;
+}
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.3s;
+}
+
+.expense-item:hover {
+    background: #f8f9fa;
+}
+
+.expense-item:last-child {
+    border-bottom: none;
+}
+
+.expense-details {
+    flex-grow: 1;
+}
+
+.expense-title {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.expense-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 0.85rem;
+    color: var(--gray);
+}
+
+.expense-amount {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+/* Category Badges */
+.category-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+.category-food { background: #ffeaa7; color: #e17055; }
+.category-transport { background: #81ecec; color: #00b894; }
+.category-shopping { background: #fab1a0; color: #d63031; }
+.category-bills { background: #a29bfe; color: #6c5ce7; }
+.category-health { background: #fd79a8; color: #e84393; }
+.category-education { background: #74b9ff; color: #0984e3; }
+.category-savings { background: #55efc4; color: #00b894; }
+.category-other { background: #dfe6e9; color: #636e72; }
+
+/* Delete Button */
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--danger);
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 5px;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.delete-btn:hover {
+    background: rgba(238, 82, 83, 0.1);
+}
+
+/* Bill Management Styles */
+.bill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary);
+    transition: all 0.3s ease;
+}
+
+.bill-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.bill-urgent {
+    border-left-color: var(--danger);
+    background: #ffeaea;
+}
+
+.bill-warning {
+    border-left-color: var(--warning);
+    background: #fff4e6;
+}
+
+.bill-info {
+    flex-grow: 1;
+}
+
+.bill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.bill-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.bill-amount {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.bill-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 0.85rem;
+    color: var(--gray);
+}
+
+.due-date {
+    color: var(--dark);
+}
+
+.bill-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-mark-paid {
+    background: var(--success);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-mark-paid:hover {
+    background: #0d8c6b;
+}
+
+/* Goals Styles */
+.goal-item {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--success);
+}
+
+.goal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.goal-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.goal-amount {
+    font-weight: 700;
+    color: var(--success);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--success);
+    transition: width 0.3s ease;
+}
+
+.goal-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-bottom: 15px;
+}
+
+.goal-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-add-money {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-add-money:hover {
+    background: var(--secondary);
+}
+
+/* Notification Styles */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    border-left: 4px solid var(--warning);
+    z-index: 1000;
+    max-width: 400px;
+}
+
+.notification.success {
+    border-left-color: var(--success);
+}
+
+.notification.danger {
+    border-left-color: var(--danger);
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Charts Styles */
+.charts-container {
+    margin-top: 20px;
+}
+
+.chart-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+
+.chart-tab {
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--gray);
+    transition: all 0.3s ease;
+}
+
+.chart-tab.active {
+    background: var(--primary);
+    color: white;
+}
+
+.chart-tab:hover:not(.active) {
+    background: #f0f0f0;
+    color: var(--dark);
+}
+
+.chart-wrapper {
+    display: none;
+    height: 300px;
+    position: relative;
+}
+
+.chart-wrapper.active {
+    display: block;
+}
+
+.chart-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.summary-item {
+    text-align: center;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.summary-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-bottom: 5px;
+}
+
+.summary-value {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* UPI Payment Styles */
+.btn-upi-pay {
+    background: #6c25be;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-upi-pay:hover {
+    background: #5a1fa3;
+}
+
+.upi-payment-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.upi-modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+}
+
+.upi-apps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.upi-app {
+    background: #f8f9fa;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upi-app:hover {
+    border-color: var(--primary);
+    background: white;
+    transform: translateY(-2px);
+}
+
+.upi-app-icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.upi-app-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.upi-amount {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 10px 0;
+}
+
+.upi-bill-name {
+    color: var(--gray);
+    margin-bottom: 20px;
+}
+
+/* Print styles for charts */
+@media print {
+    .chart-tabs {
+        display: none;
+    }
+    
+    .chart-wrapper {
+        display: block !important;
+        height: 250px;
+        page-break-inside: avoid;
+    }
+}
+
+.text-danger {
+    color: var(--danger) !important;
+}
+
+.text-success {
+    color: var(--success) !important;
+}
+
+.text-warning {
+    color: var(--warning) !important;
+}
